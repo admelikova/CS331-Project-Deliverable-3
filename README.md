@@ -10,8 +10,13 @@
 -   In the `READING` table, the `READ_TYPE` column has been renamed from the provided schema's `READSTATUS` for increased clarity of the attribute's meaning
 -   In the `EVENT` table, the `E_TIMESTAMP` column has been renamed from the provided schema's `TIMESTAMP` to reduce confusion with SQL's `TIMESTAMP` data type
 -   In the `THERMOSTAT` table, the columns `MINTEMP` and `MAXTEMP` are nullable due to an assumption that the attributes represented the min/max **recorded** temperature. If a `THERMOSTAT` has just been installed, it does not have any temperature readings, so `MINTEMP` and `MAXTEMP` should be `NULL`
--   There can only be 3 records inside of the `PLAN` table, corresponding to the **Basic**, **Premium**, and **SecurityPlus** plans described in the project description.
-      - The only situation in which there may not be 3 records is if plans are being modified and therefore need to be removed/inserted again.
+-   There can only be 3 records inside of the `PLAN` table, corresponding to the **Basic**, **Premium**, and **SecurityPlus** plans described in the project description
+      - The only situation in which there may not be 3 records is if plans are being modified and therefore need to be removed/inserted again
  
 ## Note Regarding Timestamp and Date Formats
 - Due to the VSCode MySQL extensions we used during this project, the `TIMESTAMP` and `DATE` values in tables are displayed in a weird manner. After doing some research on the issue, it seems that this is caused by MySQLTools using some kind of underlying Node.js code that converts the SQL format of these data types into its own format, hence messing up the format. We could not find a way to fix this within the MySQLTools extension and had not attempted using other extensions in order to save time. The underlying values should still be in the correct format until Node.js changes them.
+
+## Other Notes
+- We were not able to implement a UI for this project, so all functionality exists only through running SQL statements in a code editor.
+- We assumed that the project description's "user guide" and "printout of usage" were the same thing, so it has been submitted on Canvas as the user guide to our application.
+- The source code submitted on Canvas may slightly differ as it has been made in a Google Document prior to our project demo, during which we changed up the values inside of our SQL statements to demonstrate our project to the TA.
